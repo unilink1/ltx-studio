@@ -9,11 +9,13 @@ interface SelectProps {
 export function Select({ label, value, onChange, options, className }: SelectProps) {
   return (
     <div className={`space-y-1.5 ${className ?? ""}`}>
-      <label className="text-xs font-medium text-muted">{label}</label>
+      <label className="text-[11px] font-semibold text-muted uppercase tracking-wide">
+        {label}
+      </label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-card border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent/50 appearance-none cursor-pointer"
+        className="select-cinema"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

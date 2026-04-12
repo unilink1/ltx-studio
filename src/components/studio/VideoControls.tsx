@@ -35,48 +35,49 @@ export function VideoControls({
 }: VideoControlsProps) {
   return (
     <div className="space-y-4">
+      <p className="text-[11px] font-semibold text-muted uppercase tracking-wide">Video Settings</p>
+
       <div className="grid grid-cols-2 gap-3">
         <Select
-          label="Modèle"
+          label="Model"
           value={videoModel}
           onChange={(v) => setVideoModel(v as VideoModel)}
           options={[
-            { value: "pro", label: "LTX Pro" },
+            { value: "pro",  label: "LTX Pro" },
             { value: "fast", label: "LTX Fast" },
           ]}
         />
         <Select
-          label="Tâche"
+          label="Task"
           value={videoTask}
           onChange={(v) => setVideoTask(v as VideoTask)}
           options={[
-            { value: "text_to_video", label: "Texte → Vidéo" },
-            { value: "image_to_video", label: "Image → Vidéo" },
+            { value: "text_to_video",  label: "Text → Video" },
+            { value: "image_to_video", label: "Image → Video" },
           ]}
         />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <Select
-          label="Résolution"
+          label="Resolution"
           value={resolution}
           onChange={setResolution}
           options={[
-            { value: "1080p", label: "1080p" },
-            { value: "2k", label: "2K" },
-            { value: "4k", label: "4K" },
+            { value: "1080p", label: "1080p HD" },
+            { value: "2k",    label: "2K" },
+            { value: "4k",    label: "4K UHD" },
           ]}
         />
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-muted">Durée: {duration}s</label>
+          <div className="flex items-center justify-between">
+            <label className="text-[11px] font-semibold text-muted uppercase tracking-wide">Duration</label>
+            <span className="text-[10px] font-mono text-accent">{duration}s</span>
+          </div>
           <input
-            type="range"
-            min={6}
-            max={20}
-            step={2}
-            value={duration}
+            type="range" min={6} max={20} step={2} value={duration}
             onChange={(e) => setDuration(Number(e.target.value))}
-            className="w-full accent-accent mt-2"
+            className="w-full accent-[#a78bfa] mt-3"
           />
         </div>
       </div>
@@ -88,7 +89,7 @@ export function VideoControls({
           onChange={(v) => setAspectRatio(v as AspectRatio)}
           options={[
             { value: "9:16", label: "9:16 TikTok" },
-            { value: "1:1", label: "1:1 Instagram" },
+            { value: "1:1",  label: "1:1 Instagram" },
             { value: "16:9", label: "16:9 YouTube" },
           ]}
         />
@@ -106,23 +107,23 @@ export function VideoControls({
       </div>
 
       <Select
-        label="Mouvement caméra"
+        label="Camera Motion"
         value={cameraMotion}
         onChange={setCameraMotion}
         options={[
-          { value: "none", label: "Aucun" },
-          { value: "static", label: "Statique" },
-          { value: "dolly_in", label: "Dolly In" },
-          { value: "dolly_out", label: "Dolly Out" },
-          { value: "dolly_left", label: "Dolly Left" },
+          { value: "none",        label: "None" },
+          { value: "static",      label: "Static" },
+          { value: "dolly_in",    label: "Dolly In" },
+          { value: "dolly_out",   label: "Dolly Out" },
+          { value: "dolly_left",  label: "Dolly Left" },
           { value: "dolly_right", label: "Dolly Right" },
-          { value: "jib_up", label: "Jib Up" },
-          { value: "jib_down", label: "Jib Down" },
+          { value: "jib_up",      label: "Jib Up" },
+          { value: "jib_down",    label: "Jib Down" },
           { value: "focus_shift", label: "Focus Shift" },
         ]}
       />
 
-      <Toggle label="Générer audio" value={generateAudio} onChange={setGenerateAudio} />
+      <Toggle label="Generate Audio" value={generateAudio} onChange={setGenerateAudio} />
     </div>
   );
 }

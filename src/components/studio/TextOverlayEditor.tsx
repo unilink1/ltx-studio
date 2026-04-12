@@ -40,7 +40,7 @@ export function TextOverlayEditor({ title, setTitle, subtitle, setSubtitle }: Te
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Ex: Ce que son silence cache..."
+                  placeholder="Ex: Your title text here..."
                   className="w-full bg-card border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent/50"
                 />
               </div>
@@ -50,7 +50,7 @@ export function TextOverlayEditor({ title, setTitle, subtitle, setSubtitle }: Te
                   type="text"
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
-                  placeholder="Ex: Elles Sombres • Psychologie"
+                  placeholder="Ex: Your Brand Name"
                   className="w-full bg-card border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent/50"
                 />
               </div>

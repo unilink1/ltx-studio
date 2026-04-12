@@ -5,14 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { StudioTab } from "./studio/StudioTab";
 import { GalleryTab } from "./gallery/GalleryTab";
 import { TemplatesTab } from "./templates/TemplatesTab";
-import { EbooksTab } from "./ebooks/EbooksTab";
+import { EditorTab } from "./editor/EditorTab";
 import { StatsTab } from "./stats/StatsTab";
 import { CalendarTab } from "./calendar/CalendarTab";
-import { CarouselTab } from "./carousel/CarouselTab";
 import type { Tab, Template, Niche } from "@/types";
 
 interface NavItem {
-  id: Tab | "carousel";
+  id: Tab;
   label: string;
   icon: string;
   shortLabel: string;
@@ -20,12 +19,11 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { id: "studio", label: "Studio", icon: "🎬", shortLabel: "Studio" },
-  { id: "gallery", label: "Galerie", icon: "🎞️", shortLabel: "Galerie" },
+  { id: "gallery", label: "Gallery", icon: "🎞️", shortLabel: "Gallery" },
   { id: "templates", label: "Templates", icon: "✨", shortLabel: "Templates" },
-  { id: "ebooks", label: "Ebooks", icon: "📖", shortLabel: "Ebooks" },
-  { id: "stats", label: "Stats", icon: "📊", shortLabel: "Stats" },
-  { id: "calendar", label: "Calendrier", icon: "📅", shortLabel: "Calendrier" },
-  { id: "carousel", label: "Carrousel", icon: "🎠", shortLabel: "Carrousel" },
+  { id: "editor", label: "Editor", icon: "🔤", shortLabel: "Editor" },
+  { id: "stats", label: "Dashboard", icon: "📊", shortLabel: "Stats" },
+  { id: "calendar", label: "Planner", icon: "📅", shortLabel: "Planner" },
 ];
 
 export function DashboardLayout() {
@@ -53,11 +51,11 @@ export function DashboardLayout() {
               </svg>
             </div>
             <div>
-              <span className="text-sm font-black tracking-tight">Elles Sombres</span>
-              <span className="text-[10px] text-muted ml-2 font-mono">Studio</span>
+              <span className="text-sm font-black tracking-tight">LTX Studio</span>
+              <span className="text-[10px] text-muted ml-2 font-mono">AI Video</span>
             </div>
-            <span className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] font-mono">
-              v3.0
+            <span className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded-full bg-accent/10 text-accent font-mono">
+              v4.0
             </span>
           </div>
 
@@ -118,10 +116,9 @@ export function DashboardLayout() {
             {activeTab === "studio" && <StudioTab />}
             {activeTab === "gallery" && <GalleryTab />}
             {activeTab === "templates" && <TemplatesTab onUseTemplate={handleUseTemplate} />}
-            {activeTab === "ebooks" && <EbooksTab />}
+            {activeTab === "editor" && <EditorTab />}
             {activeTab === "stats" && <StatsTab />}
             {activeTab === "calendar" && <CalendarTab />}
-            {activeTab === "carousel" && <CarouselTab />}
           </motion.div>
         </AnimatePresence>
       </main>

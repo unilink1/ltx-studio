@@ -20,7 +20,7 @@ export function TemplatesTab({ onUseTemplate }: TemplatesTabProps) {
     <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
       {/* Niche list */}
       <div className="space-y-2">
-        <p className="text-xs font-medium text-muted mb-3">20 Niches</p>
+        <p className="text-xs font-medium text-muted mb-3">{NICHES.length} Niches</p>
         <div className="space-y-1.5">
           {NICHES.map((niche) => (
             <motion.button

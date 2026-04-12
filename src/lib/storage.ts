@@ -1,9 +1,9 @@
 import type { GenerationResult, ScheduledPost, Carousel } from "@/types";
 
 const KEYS = {
-  GALLERY: "elles_sombres_gallery",
-  CALENDAR: "elles_sombres_calendar",
-  CAROUSELS: "elles_sombres_carousels",
+  GALLERY: "ltx_studio_gallery",
+  CALENDAR: "ltx_studio_calendar",
+  CAROUSELS: "ltx_studio_carousels",
 } as const;
 
 // ─── Gallery ──────────────────────────────────────────────────────────────────

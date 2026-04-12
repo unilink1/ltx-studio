@@ -56,7 +56,7 @@ export function EbooksTab() {
 
                 {/* Features preview */}
                 <div className="space-y-1.5">
-                  {ebook.features.slice(0, 3).map((f) => (
+                  {ebook.features.slice(0, 3).map((f: string) => (
                     <div key={f} className="flex items-start gap-2 text-xs text-foreground/80">
                       <span className="text-[#D4AF37] mt-0.5 shrink-0">✦</span>
                       <span>{f}</span>
@@ -103,7 +103,7 @@ export function EbooksTab() {
                 >
                   <div className="mt-3 p-4 bg-card border border-[#D4AF37]/20 rounded-xl space-y-3">
                     <p className="text-xs font-bold text-[#D4AF37]">Ce que tu vas apprendre :</p>
-                    {ebook.features.map((f) => (
+                    {ebook.features.map((f: string) => (
                       <div key={f} className="flex items-start gap-2 text-xs text-foreground/80">
                         <span className="text-[#D4AF37] mt-0.5 shrink-0">✦</span>
                         <span>{f}</span>

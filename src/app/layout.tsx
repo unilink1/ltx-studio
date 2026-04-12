@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Elles Sombres — Studio AI",
+  title: "LTX Studio — AI Video Generation Platform",
   description:
-    "Studio de génération vidéo AI pour le channel TikTok Elles Sombres. Psychologie féminine, relations, renaissance.",
+    "AI-powered video studio: portrait lip-sync, TTS, multi-format export for TikTok, Instagram, YouTube. Serve any brand or channel.",
 };
 
 export default function RootLayout({

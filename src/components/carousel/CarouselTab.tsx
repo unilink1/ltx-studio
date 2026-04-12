@@ -31,7 +31,7 @@ function SlidePreview({ slide, index, total }: { slide: CarouselSlide; index: nu
       {/* Slide number */}
       <div className="absolute top-3 right-3 text-[10px] text-white/40 font-mono">{index + 1}/{total}</div>
       {/* Brand */}
-      <div className="absolute top-3 left-3 text-[10px] text-[#D4AF37]/60 font-mono">Elles Sombres</div>
+      <div className="absolute top-3 left-3 text-[10px] text-[#D4AF37]/60 font-mono">LTX Studio</div>
       <div className="relative space-y-2">
         <p className={`font-black text-white leading-tight ${sizeClass}`}>{slide.text || "Ton texte ici..."}</p>
         {slide.subtext && (

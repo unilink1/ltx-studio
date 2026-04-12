@@ -9,6 +9,8 @@
   --accent: #a78bfa;
   --accent-hover: #c4b5fd;
   --accent-dim: rgba(167, 139, 250, 0.15);
+  --gold: #D4AF37;
+  --gold-light: #F5D060;
   --muted: #71717a;
   --success: #34d399;
   --error: #f87171;
@@ -23,6 +25,8 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-dim: var(--accent-dim);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
   --color-muted: var(--muted);
   --color-success: var(--success);
   --color-error: var(--error);
@@ -35,11 +39,20 @@
   scrollbar-color: var(--border) transparent;
 }
 
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
 
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(12px); }
@@ -51,9 +64,19 @@ body {
   50% { box-shadow: 0 0 40px rgba(167, 139, 250, 0.4); }
 }
 
+@keyframes pulse-glow-gold {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.5); }
+}
+
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
 .animate-fade-in {
@@ -64,8 +87,35 @@ body {
   animation: pulse-glow 2s ease-in-out infinite;
 }
 
+.animate-pulse-glow-gold {
+  animation: pulse-glow-gold 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
 .shimmer {
   background: linear-gradient(90deg, var(--card) 25%, var(--card-hover) 50%, var(--card) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
+}
+
+/* ── Cinematic gradient backgrounds ──────────────────────────────────────── */
+
+.bg-cinematic {
+  background: radial-gradient(ellipse at top, rgba(167, 139, 250, 0.05) 0%, transparent 50%),
+              radial-gradient(ellipse at bottom right, rgba(212, 175, 55, 0.04) 0%, transparent 50%),
+              var(--background);
+}
+
+/* ── Recharts overrides ───────────────────────────────────────────────────── */
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border);
+}
+
+.recharts-text {
+  fill: var(--muted);
 }

@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LTX Studio — Video & Photo AI",
-  description: "Generate and enhance videos and photos with LTX 2.3 AI",
+  title: "Elles Sombres — Studio AI",
+  description:
+    "Studio de génération vidéo AI pour le channel TikTok Elles Sombres. Psychologie féminine, relations, renaissance.",
 };
 
 export default function RootLayout({
@@ -27,7 +28,7 @@ export default function RootLayout({
       lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-cinematic">{children}</body>
     </html>
   );
 }

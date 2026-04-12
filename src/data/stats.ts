@@ -1,0 +1,97 @@
+import type { VideoStat, NicheStat, PeriodStat } from "@/types";
+
+export const VIDEO_STATS: VideoStat[] = [
+  {
+    id: "v1",
+    title: "Ce que son silence cache",
+    views: 124500,
+    likes: 8930,
+    shares: 2341,
+    niche: "Silence masculin",
+    date: "2026-04-01",
+  },
+  {
+    id: "v2",
+    title: "Les 5 phrases manipulatrices",
+    views: 98200,
+    likes: 7654,
+    shares: 1987,
+    niche: "Manipulation émotionnelle",
+    date: "2026-04-03",
+  },
+  {
+    id: "v3",
+    title: "Tu es une reine — arrête d'oublier",
+    views: 187300,
+    likes: 15420,
+    shares: 4567,
+    niche: "Pouvoir féminin",
+    date: "2026-04-05",
+  },
+  {
+    id: "v4",
+    title: "Quand partir devient la seule option",
+    views: 143200,
+    likes: 11230,
+    shares: 3210,
+    niche: "Relations toxiques",
+    date: "2026-04-06",
+  },
+  {
+    id: "v5",
+    title: "Guérir son attachement anxieux",
+    views: 76500,
+    likes: 6543,
+    shares: 1654,
+    niche: "Attachement anxieux",
+    date: "2026-04-07",
+  },
+  {
+    id: "v6",
+    title: "La rupture comme porte vers soi",
+    views: 211400,
+    likes: 18900,
+    shares: 5432,
+    niche: "Rupture et renaissance",
+    date: "2026-04-08",
+  },
+  {
+    id: "v7",
+    title: "Ton intuition ne ment jamais",
+    views: 93400,
+    likes: 8120,
+    shares: 2098,
+    niche: "Intuition féminine",
+    date: "2026-04-09",
+  },
+  {
+    id: "v8",
+    title: "Je renais — et c'est magnifique",
+    views: 256700,
+    likes: 22340,
+    shares: 6789,
+    niche: "Renaissance",
+    date: "2026-04-10",
+  },
+];
+
+export const NICHE_STATS: NicheStat[] = [
+  { name: "Silence masculin", engagement: 87, videos: 12, avgLikes: 8200 },
+  { name: "Manipulation", engagement: 92, videos: 8, avgLikes: 9100 },
+  { name: "Narcissisme", engagement: 78, videos: 6, avgLikes: 7400 },
+  { name: "Attachement", engagement: 65, videos: 5, avgLikes: 6100 },
+  { name: "Rupture", engagement: 94, videos: 10, avgLikes: 12300 },
+  { name: "Pouvoir féminin", engagement: 96, videos: 14, avgLikes: 14500 },
+  { name: "Renaissance", engagement: 98, videos: 9, avgLikes: 18200 },
+  { name: "Relations toxiques", engagement: 89, videos: 7, avgLikes: 10400 },
+];
+
+export const PERIOD_STATS: PeriodStat[] = [
+  { date: "Mar 1", likes: 12400, shares: 3200, views: 145000 },
+  { date: "Mar 8", likes: 15600, shares: 4100, views: 189000 },
+  { date: "Mar 15", likes: 13200, shares: 3600, views: 162000 },
+  { date: "Mar 22", likes: 18900, shares: 5200, views: 223000 },
+  { date: "Mar 29", likes: 22300, shares: 6100, views: 267000 },
+  { date: "Avr 5", likes: 25600, shares: 7400, views: 312000 },
+  { date: "Avr 12", likes: 31200, shares: 9100, views: 387000 },
+];

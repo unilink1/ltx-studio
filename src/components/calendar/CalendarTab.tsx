@@ -115,7 +115,7 @@ export function CalendarTab() {
       </div>
 
       {/* Optimal posting times */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {PLATFORMS.map((p) => (
           <div key={p} className="bg-card border border-border rounded-xl p-3">
             <div className="flex items-center gap-2 mb-2">
@@ -134,7 +134,7 @@ export function CalendarTab() {
       </div>
 
       {/* Calendar grid */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <div className="bg-card border border-border rounded-2xl overflow-hidden overflow-x-auto">
         {/* Days header */}
         <div className="grid grid-cols-7 border-b border-border">
           {DAYS.map((d) => (

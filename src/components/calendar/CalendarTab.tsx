@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScheduledPosts, saveScheduledPost, deleteScheduledPost } from "@/lib/storage";
 import { generateId, OPTIMAL_TIMES, PLATFORM_COLORS } from "@/lib/utils";
@@ -22,7 +22,7 @@ const PLATFORM_ICONS: Record<Platform, string> = {
 
 export function CalendarTab() {
   const [currentDate, setCurrentDate] = useState(new Date(2026, 3, 1)); // April 2026
-  const [posts, setPosts] = useState<ScheduledPost[]>([]);
+  const [posts, setPosts] = useState<ScheduledPost[]>(() => getScheduledPosts());
   const [showForm, setShowForm] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [dragPost, setDragPost] = useState<ScheduledPost | null>(null);
@@ -33,10 +33,6 @@ export function CalendarTab() {
   const [formTime, setFormTime] = useState("19:00");
   const [formNiche, setFormNiche] = useState("");
   const [formStatus, setFormStatus] = useState<ScheduledPost["status"]>("scheduled");
-
-  useEffect(() => {
-    setPosts(getScheduledPosts());
-  }, []);
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();

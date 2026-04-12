@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getCarousels, saveCarousel, deleteCarousel } from "@/lib/storage";
 import { generateId } from "@/lib/utils";
@@ -43,14 +43,10 @@ function SlidePreview({ slide, index, total }: { slide: CarouselSlide; index: nu
 }
 
 export function CarouselTab() {
-  const [carousels, setCarousels] = useState<Carousel[]>([]);
+  const [carousels, setCarousels] = useState<Carousel[]>(() => getCarousels());
   const [active, setActive] = useState<Carousel | null>(null);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [previewIdx, setPreviewIdx] = useState(0);
-
-  useEffect(() => {
-    setCarousels(getCarousels());
-  }, []);
 
   const createNew = useCallback(() => {
     const c: Carousel = {

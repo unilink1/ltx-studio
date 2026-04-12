@@ -1,27 +1,23 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getGallery, deleteFromGallery, clearGallery } from "@/lib/storage";
 import { formatDate, formatNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 import { NICHES } from "@/data/niches";
-import type { GenerationResult, AspectRatio } from "@/types";
+import type { GenerationResult } from "@/types";
 
 type FilterType = "all" | "video" | "photo";
 type SortType = "date" | "likes" | "niche";
 
 export function GalleryTab() {
-  const [items, setItems] = useState<GenerationResult[]>([]);
+  const [items, setItems] = useState<GenerationResult[]>(() => getGallery());
   const [filterType, setFilterType] = useState<FilterType>("all");
   const [filterNiche, setFilterNiche] = useState<string>("all");
   const [filterFormat, setFilterFormat] = useState<string>("all");
   const [sort, setSort] = useState<SortType>("date");
   const [preview, setPreview] = useState<GenerationResult | null>(null);
-
-  useEffect(() => {
-    setItems(getGallery());
-  }, []);
 
   const handleDelete = useCallback((id: string) => {
     deleteFromGallery(id);

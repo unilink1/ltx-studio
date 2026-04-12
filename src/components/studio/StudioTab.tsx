@@ -73,7 +73,7 @@ export function StudioTab() {
   // Visual style
   const [selectedStyle, setSelectedStyle] = useState<VisualStyle | null>(null);
 
-  const { status, progress, error, results, isGenerating, generateVideo, generatePhoto, clearResults } =
+  const { progress, error, results, isGenerating, generateVideo, generatePhoto, clearResults } =
     useGeneration();
 
   const handleNicheSelect = useCallback((niche: Niche) => {
@@ -202,7 +202,7 @@ export function StudioTab() {
     mediaTab, prompt, photoPrompt, videoTask, resolution, duration, aspectRatio, fps,
     cameraMotion, generateAudio, videoModel, imageUrl, photoModel, photoWidth, photoHeight,
     photoCount, selectedNiche, selectedTemplate, generateVideo, generatePhoto,
-    voiceEnabled, voiceText, voiceConfig, lipSyncConfig, selectedStyle, lipSyncEnabled,
+    voiceEnabled, voiceText, voiceConfig, lipSyncConfig, selectedStyle,
   ]);
 
   const currentPrompt = mediaTab === "photo" ? photoPrompt : prompt;

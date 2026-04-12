@@ -186,7 +186,7 @@ export function GalleryTab() {
                   {item.type === "video" ? (
                     <video src={item.url} className="w-full aspect-[9/16] object-cover" />
                   ) : (
-                    <img src={item.url} alt={item.prompt} className="w-full aspect-[9/16] object-cover" />
+                    <img src={item.url} alt={item.prompt} loading="lazy" className="w-full aspect-[9/16] object-cover" />
                   )}
 
                   {/* Hover overlay */}
@@ -280,6 +280,7 @@ export function GalleryTab() {
                 <img
                   src={preview.url}
                   alt={preview.prompt}
+                  loading="lazy"
                   className="w-full rounded-2xl border border-border/60 shadow-2xl"
                 />
               )}

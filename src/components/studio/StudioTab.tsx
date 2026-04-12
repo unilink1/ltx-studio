@@ -677,6 +677,7 @@ export function StudioTab() {
                     <img
                       src={result.url}
                       alt={result.prompt}
+                      loading="lazy"
                       className="w-full aspect-square object-cover"
                     />
                   )}
